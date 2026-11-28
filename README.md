@@ -21,7 +21,6 @@ The OpenAI-compatible `/v1/models` response does not standardize model capabilit
 ## Integration
 
 Replace the corresponding files from the streaming step:
-
 - `Program.cs`
 - `ModelContracts.cs`
 - `OpenAiCompatibleProvider.cs`
