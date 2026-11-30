@@ -32,7 +32,6 @@ Build:
 ```powershell
 dotnet build .\backend.csproj -c Release
 ```
-
 =======
 # Task-Sandbox
 Легкая очередь задач для ИИ модели работающая в многопотоке.
