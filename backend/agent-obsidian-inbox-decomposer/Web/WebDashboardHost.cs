@@ -53,6 +53,7 @@ public static class WebDashboardHost
         {
             VaultPath = settings.Obsidian.VaultPath
         });
+        
         app.MapPost("/api/tasks/{id}/retry", async (string id, CancellationToken token) =>
         {
             if (string.IsNullOrWhiteSpace(id) || id.Length > 80)
