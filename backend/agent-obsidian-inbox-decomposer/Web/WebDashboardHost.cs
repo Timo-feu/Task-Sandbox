@@ -56,6 +56,7 @@ public static class WebDashboardHost
         
         app.MapPost("/api/tasks/{id}/retry", async (string id, CancellationToken token) =>
         {
+            
             if (string.IsNullOrWhiteSpace(id) || id.Length > 80)
                 return Results.BadRequest(new { error = "Некорректный ID задачи." });
 
