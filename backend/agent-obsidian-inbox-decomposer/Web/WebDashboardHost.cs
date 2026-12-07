@@ -22,6 +22,7 @@ public static class WebDashboardHost
     {
         var builder = WebApplication.CreateBuilder(Array.Empty<string>());
         builder.WebHost.UseUrls("http://127.0.0.1:5080");
+        
         await using WebApplication app = builder.Build();
         string webRoot = Path.Combine(AppContext.BaseDirectory, "wwwroot");
         if (Directory.Exists(webRoot))
@@ -37,6 +38,7 @@ public static class WebDashboardHost
         }
 
         string agentRoot = Path.Combine(Path.GetFullPath(settings.Obsidian.VaultPath), "LocalCodingAgent");
+        
         app.MapGet("/api/health", () => Results.Ok(new
         {
             status = "online",
@@ -51,8 +53,10 @@ public static class WebDashboardHost
         {
             VaultPath = settings.Obsidian.VaultPath
         });
+        
         app.MapPost("/api/tasks/{id}/retry", async (string id, CancellationToken token) =>
         {
+            
             if (string.IsNullOrWhiteSpace(id) || id.Length > 80)
                 return Results.BadRequest(new { error = "Некорректный ID задачи." });
 
