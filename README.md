@@ -1,4 +1,3 @@
-
 # TaskSandbox — model and capability discovery step
 
 Target framework: `net10.0`.
