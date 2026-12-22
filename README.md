@@ -9,7 +9,6 @@ No external NuGet packages are required. `backend.csproj` remains unchanged.
 - Treats HTTP 404, 405, and 501 as an unsupported model-list endpoint; other HTTP failures remain visible.
 - Parses standard model `id` and optional `owned_by` fields.
 - Supports an optional, non-standard per-model `capabilities` object containing boolean fields: `chat_completions`, `streaming`, `json_output`, `tool_calling`, and `vision`. Missing fields remain `Unknown`; no capabilities are guessed.
-- 
 - Reports capabilities implemented by this adapter separately: Chat Completions and Streaming are supported; JSON Output, Tool Calling, and Vision are not implemented by this adapter yet.
 - Selects the configured preferred model (`local-model`) when it is listed; otherwise uses the first discovered model. If discovery is unsupported or returns no models, the configured model remains in use.
 - Adds an optional `ModelId` override to `ModelRequest`; omitted values continue to use the provider's configured default model.
